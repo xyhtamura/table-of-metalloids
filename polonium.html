@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+	<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Averia+Sans+Libre:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polonium</title>
+    <style>
+      /* Basic reset for margin and padding */
+      body,
+      h1,
+      p {
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Styling for the page background and font */
+      body {
+	  font-family: "Exo 2", sans-serif;
+background-color: #3a2d32; 
+/* A dark, muted purple-gray symbolizing mystery and danger */
+
+color: #f2d4a9; 
+/* A glowing pale gold, representing the radiance and toxicity of polonium */
+
+
+
+
+        /* Light text for contrast */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Center align the container and text */
+      .poetry-container {
+		padding-top: 30px;
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      h1 {
+		font-family: "Averia Sans Libre";
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+
+        h2 {
+			font-family: "Averia Sans Libre";
+            font-size: 1.5em;
+            color: #d4a8a1 ; /* Muted cyan for secondary headings */
+        }
+
+      .piece {
+        font-size: 1.2em;
+        margin-bottom: 40px;
+      }
+
+      .pretitle {
+      }
+
+      /* Styling for individual stanzas */
+      .stanza {
+        margin: 30px 0;
+      }
+
+      /* Divider image styling */
+      .divider img {
+        width: 400px;
+        /* Adjust width as needed */
+        margin: 20px 0;
+      }
+
+      /* Tooltip container */
+      .tooltip {
+        position: relative;
+        display: inline-block;
+        background: linear-gradient(to top, rgba(36, 105, 162, 0.3) 0%, transparent 10%);
+        background-size: 200% 100%;
+        background-position: 100% 0;
+        transition: background-position 0.3s ease;
+        /* Smooth transition */
+        color: inherit;
+        /* Ensure text color matches context */
+      }
+
+      /* Tooltip text */
+      .tooltip .tooltiptext {
+        visibility: hidden;
+        /* Hidden by default */
+        width: 120px;
+        /* Set a width for the tooltip */
+        background-color: #31614c;
+        /* Tooltip background color */
+        color: #ecd3ed;
+        /* Tooltip text color */
+        text-align: center;
+        padding: 5px 0;
+        /* Padding inside the tooltip */
+        border-radius: 6px;
+        /* Rounded corners */
+        /* Positioning the tooltip */
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        /* Position above the tooltip container */
+        left: 50%;
+        /* Center the tooltip */
+        margin-left: -60px;
+        /* Adjust left margin to center */
+        /* Fade-in effect */
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      /* Show the tooltip text when you mouse over the tooltip container */
+      .tooltip:hover .tooltiptext {
+        visibility: visible;
+        /* Show on hover */
+        opacity: 1;
+        /* Fade in effect */
+      }
+	  
+	  a {
+    color: #c5a3ff; /* Soft lavender, reflective of a dreamy tone */
+    text-decoration: none; /* Removes the underline */
+    font-weight: bold; /* Makes the link stand out */
+    transition: color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+a:hover {
+    color: #ffd580; /* Warm amber for a glowing effect on hover */
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="poetry-container">
+		<p class="pretitle">this world begins in</p>
+      <h1>Polonium</h1>	  <p>A highly radioactive element with no stable isotopes. It was discovered by Pierre and Marie Curie. It was named after Polonia, which at that time was not an indepedent country. It is an alpha emitter with a half-life of 138.4 days. As an alpha emitter, its radiation can be stopped by a thin sheet of paper, but when swallowed will cause extreme tissue damage.<br><br><br></p>
+	  <div class="divider">·</div>
+      <div class="piece">
+        <h2 style="text-align:center;">sense of place, sense of body</h2>
+        <p class="stanza decay">Curie Polonia Marie Prussia USSR Pierre Czechoslovakia Alexander Litvinenko Danzig</p>
+
+      </div>
+	      </div>
+		  
+<script>
+    function mutateOrDelete() {
+        // Get all <p class="stanza"> elements
+        const stanzas = document.querySelectorAll('.decay');
+        let hasText = false; // Track if there's any text left
+
+        stanzas.forEach(stanza => {
+            let text = stanza.textContent;
+
+            if (text.length > 0) {
+                hasText = true; // There's still text to mutate
+                // Choose a random index in the text
+                const index = Math.floor(Math.random() * text.length);
+
+                // Decide whether to delete or mutate
+                if (Math.random() < 0.5) {
+                    // Delete the character
+                    text = text.slice(0, index) + text.slice(index + 1);
+                } else {
+                    // Mutate the character to a random symbol or letter
+                    const randomChar = String.fromCharCode(33 + Math.random() * 94); // Printable ASCII
+                    text = text.slice(0, index) + randomChar + text.slice(index + 1);
+                }
+
+                stanza.textContent = text;
+            }
+        });
+
+        // Repeat only if there is text remaining
+        if (hasText) {
+            setTimeout(mutateOrDelete, 1000); // Faster interval
+        }
+    }
+
+    // Start the mutation
+    mutateOrDelete();
+</script>
+
+
+  </body>
+</html>

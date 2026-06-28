@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table of Metalloids</title>
+    <!-- Include the Averia Sans Libre font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+body {
+    font-family: 'Averia Sans Libre', Arial, sans-serif;
+    background-color: #1d131d;
+    color: #f4f5f4;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: linear-gradient(to bottom, #111114, #121112, #2b0a0a);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Adjusts spacing between elements */
+    align-items: center;
+    height: 100%;
+    width: 90%; /* Prevents overflow on small viewports */
+    max-width: 1200px; /* Optional: Restrict maximum width */
+    box-sizing: border-box;
+    padding: 10px; /* Adds spacing around content */
+}
+h1 {
+    font-size: 2.5em;
+    color: #b0b0b0;  /* Light gray for contrast */
+    margin-bottom: 50px;  /* Space below the title */
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 64, 129, 0.8), 0 0 20px rgba(0, 255, 255, 0.6);  /* Glowing effect */
+}
+
+    .table {
+        display: grid;
+        grid-template-columns: repeat(4, auto); /* Adjust columns based on content */
+        gap: 5px;
+        padding: 20px;
+        border-radius: 15px;
+        border: 20px transparent;
+        border-image-slice: 120 118 144 132;
+        border-image-width: 80px 80px 80px 80px;
+        border-image-outset: 80px 80px 80px 80px;
+        border-image-repeat: stretch stretch;
+        border-image-source: url('border.gif');
+        background: radial-gradient(circle, rgba(199, 97, 117, 0.2), rgba(77, 116, 148, 0.2), rgba(0, 0, 0, 0.1) 70%, transparent 100%);
+    }
+
+    .element {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 10px; /* Reduced padding */
+        border: 2px transparent #555;  /* Slightly thinner border */
+        border-radius: 8px;
+        background: radial-gradient(#48523a, #3a2d2d 40%, #112 80%);
+        color: #f4f5f4;
+        text-align: center;
+        box-shadow: 0 0 8px rgba(0, 255, 255, 0.7), 0 0 10px rgba(0, 0, 0, 0.8); /* Subtler glow */
+        position: relative;
+        overflow: hidden;
+        width: 70px; /* Smaller width */
+        height: 70px; /* Smaller height */
+		border-image-slice: 120 118 144 132;
+        border-image-width: 3px;
+		border-image-outset: 2px;
+        border-image-repeat: stretch stretch;
+        border-image-source: url('border.png');
+    }
+
+
+.element:hover {
+    background: radial-gradient(#444, #333, #1c1c1c, );  /* Hover effect for eerie movement */
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.9), 0 0 30px rgba(0, 0, 0, 0.9); /* Glowing effect on hover */
+	transition: all 0.3s ease-in-out;
+}
+
+.element::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(0, 255, 255, 0.1); /* A glowing core effect */
+    border-radius: 50%;
+    animation: pulse 2s infinite; /* Pulse effect */
+    transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.3;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.1;
+    }
+}
+
+/* For a more eerie/alien/space effect */
+.element:hover .atomic-number, .element:hover .symbol, .element:hover .name {
+    text-shadow: 0 0 15px rgba(255, 64, 129, 0.8), 0 0 20px rgba(0, 255, 255, 0.6);  /* Glowing text effect */
+}
+
+.atomic-number {
+    font-size: 0.8em;
+    color: #6d6d6d; /* Slightly more saturated, with a grayish tone */
+}
+
+.symbol {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #028b75; /* Slightly more saturated cyan-green */
+}
+
+.name {
+    font-size: 0.9em;
+    margin-top: 5px;
+    color: #5780b6; /* Slightly more saturated teal */
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.8);
+}
+
+
+.deactivated {
+    opacity: 0.5; /* Reduced visibility */
+    pointer-events: none; /* Makes the element unclickable */
+    filter: grayscale(100%); /* Desaturates colors */
+    background: #3a3a3a; /* Neutral gray background for deactivated cells */
+    box-shadow: none; /* Remove glowing effect */
+    transition: all 0.3s ease-in-out; /* Smooth transition for any change */
+}
+
+.deactivated .atomic-number,
+.deactivated .symbol,
+.deactivated .name {
+    text-shadow: none; /* Remove glowing text effect */
+    color: #888; /* Muted gray text */
+}
+
+        .random-lines-section {
+            margin-top: 40px;
+            text-align: center;
+            color: #f4f5f4; /* Match the table's text color */
+        }
+
+        .random-line {
+            font-size: 1.2em;
+            margin: 5px 0;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.7); /* Subtle glowing effect */
+        }
+
+        .randomize-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-family: 'Averia Sans Libre', Arial, sans-serif;
+            background: radial-gradient(#13111f, #2d403e, #2b1d17);
+            color: hsl(72, 36%, 69%);
+            border: 2px transparent #555;
+            border-radius: 20%;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+					border-image-slice: 120 118 144 132;
+        border-image-width: 20px;
+		border-image-outset: 13px;
+        border-image-repeat: stretch stretch;
+        border-image-source: url('border.png');
+        }
+
+        .randomize-button:hover {
+            background: radial-gradient(#2f6d6d, #625970 30%, #50442a 80%);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.9);
+        }
+		
+		        /* Ensure the entire grid cell behaves like a clickable button */
+        .element a {
+            text-decoration: none; /* Remove default link styling */
+            color: inherit; /* Inherit text color */
+            display: flex; /* Ensure the content aligns as before */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .element {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer; /* Pointer cursor for interactivity */
+        }
+		
+.audio-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100; /* Ensure it stays above other elements */
+}
+
+#audio-player button {
+    background: radial-gradient(circle at center, #3b5e5e, #53464d 30%, #2b2418 80%);
+    color: #a6e5a6;
+    border: 0px;
+    border-radius: 40%;
+    padding: 8px 12px; /* Reduced padding for a smaller size */
+    font-size: 1em; /* Adjusted font size for better proportions */
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 
+                inset 0 0 4px rgba(150, 255, 150, 0.4); /* Slightly reduced glow */
+    text-shadow: 0 0 4px rgba(0, 255, 0, 0.7); /* Adjusted text glow */
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#audio-player button:hover {
+    transform: scale(1.1); /* Subtle zoom effect */
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8), 
+                inset 0 0 6px rgba(150, 255, 150, 0.6); /* Enhanced glow on hover */
+}
+
+#audio-player button:active {
+    transform: scale(0.95); /* Slight compression for tactile feedback */
+    background: radial-gradient(circle at center, #4e7676, #6b5a62 30%, #34291d 90%);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.7), 
+                inset 0 0 10px rgba(150, 255, 150, 0.8); /* More intense glow when active */
+}
+
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1><img src="title.gif" style="width:60%;"></h1>  <!-- Title Header -->
+    <div class="table">
+        <!-- Period 2 -->
+        <a style="grid-column: 1 / 1; grid-row: 1 / 1;  text-decoration: none;" class="element" href="boron.html" target="_blank">
+            <div class="atomic-number">5</div>
+            <div class="symbol">B</div>
+            <div class="name">&nbsp;&nbsp;&nbsp;&nbsp;Boron&nbsp;&nbsp;&nbsp;&nbsp;</div>
+        </a>
+
+        <!-- Period 3 -->
+		
+    <a href="silicon.html" style="grid-column: 2 / 2; grid-row: 2 / 2; text-decoration: none;" target="_blank">
+        <div class="element">
+            <div class="atomic-number">14</div>
+            <div class="symbol">Si</div>
+            <div class="name">Silicon</div>
+        </div>
+    </a>
+
+        <!-- Period 4 -->
+        <a style="grid-column: 2 / 2; grid-row: 3 / 3; text-decoration: none;" class="element" href="germanium.html" target="_blank">
+            <div class="atomic-number">32</div>
+            <div class="symbol">Ge</div>
+            <div class="name">Germanium</div>
+        </a>
+        <a style="grid-column: 3 / 3; grid-row: 3 / 3; text-decoration: none;" class="element" href="arsenic.html" target="_blank">
+            <div class="atomic-number">33</div>
+            <div class="symbol">As</div>
+            <div class="name">&nbsp;&nbsp;&nbsp;Arsenic&nbsp;&nbsp;&nbsp;</div>
+        </a>
+
+        <!-- Period 5 -->
+        <a style="grid-column: 3 / 3; grid-row: 4 / 4; text-decoration: none;" class="element" href="antimony.html" target="_blank">
+            <div class="atomic-number">51</div>
+            <div class="symbol">Sb</div>
+            <div class="name">Antimony</div>
+        </a>
+        <a style="grid-column: 4 / 4; grid-row: 4 / 4; text-decoration: none;" class="element" href="tellurium.html" target="_blank">
+            <div class="atomic-number">52</div>
+            <div class="symbol">Te</div>
+            <div class="name">Tellurium</div>
+        </a>
+
+        <!-- Period 6 -->
+        <a style="grid-column: 4 / 4; grid-row: 5 / 5; text-decoration: none;" class="element" href="polonium.html" target="_blank">
+            <div class="atomic-number">84</div>
+            <div class="symbol">Po</div>
+            <div class="name">&nbsp;&nbsp;Polonium&nbsp;&nbsp;</div>
+        </a>
+    </div>
+    <div class="random-lines-section">
+        <div class="random-line" id="line1">set aside, shrine between city and wilds</div>
+        <div class="random-line" id="line2">necessity breeds mutation</div>
+        <div class="random-line" id="line3">toxic zone, become animal, mineral, deity, vegetable</div>
+        <button class="randomize-button" onclick="randomizeLines()">⚗</button>
+    </div>
+</div>
+<div class="audio-player" id="audio-player">
+    <button id="playPauseButton">▶</button>
+    <audio id="backgroundAudio" loop>
+        <source src="telesterion.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</div>
+    <script>
+        // Hidden list of lines
+const lines = [
+    "metal likeness",
+    "it was impossible to draw a sharp",
+    "amphoteric behavior was present",
+    "I found them under a crystal vein",
+    "as tasteless as arsenic",
+    "beakers leading nowhere",
+    "I looked at this for a long time",
+    "a selenium bloom, pulseless and thin",
+    "I had never been forged",
+    "ringing through an abandoned office",
+    "great is the day, and what fractures it",
+    "it does not matter",
+    "I tried to laugh",
+    "skin like polished stone",
+    "anneal, swiftly, something",
+    "double-brained birds. and beyond",
+    "my hand is not mine",
+    "conduct electricity",
+    "resist electricity",
+    "I pushed the cake up to my nose",
+    "consume electricity",
+    "a loop of scales, like a loop of belief",
+    "a faraway city",
+    "deep in the crust",
+    "etched its name on the grass",
+    "or it was not an accident",
+    "a moth, a wild horse, then now a truck",
+    "unturn the stone now warm and full of fur",
+    "blood that is in all molecules",
+    "and a lattice of humans",
+    "hums in the silence of decay",
+    "dreams transistor",
+    "solid, liquid, idea",
+	"a brittle filament, quarter a song",
+	"silvered smoke, inhaled once",
+	"only when heated to speak",
+	"a trace of boron, a trace of ghostlight",
+	"is what the earth remembers",
+	"the cracking point, a soft sigh",
+	"fusion of another to an alloy",
+	"alloy the responsibilities",
+	"it does not forgive",
+	"green, all green",
+	"like lovers abhor",
+	"freed by disguise",
+	"is taped for eternity and beyond that too",
+	"abandon this city",
+	"you've lost your heel",
+	"connect the duodenum to the data pipe",
+	"so close it is inside",
+	"like memories held in the meat",
+	"chewing on a dead metal",
+	"who has gotten the sum",
+	"we can return now",
+	"the fish have become walkers",
+	"my feet are three, and shine gray",
+	"crying, are we?",
+	"language that can be stored",
+	"phone-hand",
+	"disintegrate into earphones",
+	"a held tongue, taste",
+	"a jasmine and an amygdala, amalgam",
+	"make recalls before noon",
+	"reconfiguration of the spleen",
+	"silicon dioxide",
+	"invite or uninvite",
+	"it's better for them to leave this unworked",
+	"do not make war upon those who you eat",
+	"help the crops",
+	"earth has swallowed",
+	"honor the tree as concrete",
+	"this would have become an island",
+	"sheep eating nanobots",
+	"no noon",
+	"do not know the mirror's nature",
+	"turn on every stone",
+	"unvisit the council",
+	"dissolve gold",
+	"if you know yourself to be true",
+	"felsic raft",
+	"an island arises from crops",
+	"poisoner will heal",
+	"send three lenses for",
+	"your parents should have questioned better",
+	"everything in excess, even arsenic,",
+	"memory bitterly",
+	"possessions of friends",
+	"wash microchips",
+];
+
+        // Function to randomize lines
+        function randomizeLines() {
+            const shuffledLines = [...lines].sort(() => 0.5 - Math.random()); // Shuffle the array
+            document.getElementById("line1").innerText = shuffledLines[0];
+            document.getElementById("line2").innerText = shuffledLines[1];
+            document.getElementById("line3").innerText = shuffledLines[2];
+        }
+
+
+    const audio = document.getElementById('backgroundAudio');
+    const playPauseButton = document.getElementById('playPauseButton');
+
+    playPauseButton.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            playPauseButton.textContent = '⏸'; // Change to pause icon
+        } else {
+            audio.pause();
+            playPauseButton.textContent = '▶'; // Change to play icon
+        }
+    });
+    </script>
+
+</body>
+</html>
