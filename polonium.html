@@ -1,191 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-	<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Averia+Sans+Libre:wght@400;700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Polonium</title>
-    <style>
-      /* Basic reset for margin and padding */
-      body,
-      h1,
-      p {
-        margin: 0;
-        padding: 0;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polonium</title>
+<meta name="description" content="sense of place, sense of body: a computational poem in which each letter is an atom of polonium that decays into lead.">
+<style>
+  @font-face { font-family: "Old Standard TT"; font-weight: 400; font-display: swap; src: url(polonium/fonts/OldStandard-Regular.woff) format("woff"); }
+  @font-face { font-family: "Old Standard TT"; font-weight: 700; font-display: swap; src: url(polonium/fonts/OldStandard-Bold.woff) format("woff"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 700; font-style: italic; src: url(polonium/fonts/EBGaramond-BoldItalic-particles.woff) format("woff"); }
 
-      /* Styling for the page background and font */
-      body {
-	  font-family: "Exo 2", sans-serif;
-background-color: #3a2d32; 
-/* A dark, muted purple-gray symbolizing mystery and danger */
-
-color: #f2d4a9; 
-/* A glowing pale gold, representing the radiance and toxicity of polonium */
-
-
-
-
-        /* Light text for contrast */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        padding: 20px;
-      }
-
-      /* Center align the container and text */
-      .poetry-container {
-		padding-top: 30px;
-        text-align: center;
-        line-height: 1.6;
-      }
-
-      h1 {
-		font-family: "Averia Sans Libre";
-        font-size: 2em;
-        margin-bottom: 20px;
-      }
-
-        h2 {
-			font-family: "Averia Sans Libre";
-            font-size: 1.5em;
-            color: #d4a8a1 ; /* Muted cyan for secondary headings */
-        }
-
-      .piece {
-        font-size: 1.2em;
-        margin-bottom: 40px;
-      }
-
-      .pretitle {
-      }
-
-      /* Styling for individual stanzas */
-      .stanza {
-        margin: 30px 0;
-      }
-
-      /* Divider image styling */
-      .divider img {
-        width: 400px;
-        /* Adjust width as needed */
-        margin: 20px 0;
-      }
-
-      /* Tooltip container */
-      .tooltip {
-        position: relative;
-        display: inline-block;
-        background: linear-gradient(to top, rgba(36, 105, 162, 0.3) 0%, transparent 10%);
-        background-size: 200% 100%;
-        background-position: 100% 0;
-        transition: background-position 0.3s ease;
-        /* Smooth transition */
-        color: inherit;
-        /* Ensure text color matches context */
-      }
-
-      /* Tooltip text */
-      .tooltip .tooltiptext {
-        visibility: hidden;
-        /* Hidden by default */
-        width: 120px;
-        /* Set a width for the tooltip */
-        background-color: #31614c;
-        /* Tooltip background color */
-        color: #ecd3ed;
-        /* Tooltip text color */
-        text-align: center;
-        padding: 5px 0;
-        /* Padding inside the tooltip */
-        border-radius: 6px;
-        /* Rounded corners */
-        /* Positioning the tooltip */
-        position: absolute;
-        z-index: 1;
-        bottom: 125%;
-        /* Position above the tooltip container */
-        left: 50%;
-        /* Center the tooltip */
-        margin-left: -60px;
-        /* Adjust left margin to center */
-        /* Fade-in effect */
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-
-      /* Show the tooltip text when you mouse over the tooltip container */
-      .tooltip:hover .tooltiptext {
-        visibility: visible;
-        /* Show on hover */
-        opacity: 1;
-        /* Fade in effect */
-      }
-	  
-	  a {
-    color: #c5a3ff; /* Soft lavender, reflective of a dreamy tone */
-    text-decoration: none; /* Removes the underline */
-    font-weight: bold; /* Makes the link stand out */
-    transition: color 0.3s ease; /* Smooth transition for hover effect */
-}
-
-a:hover {
-    color: #ffd580; /* Warm amber for a glowing effect on hover */
-}
-
-    </style>
-  </head>
-  <body>
-    <div class="poetry-container">
-		<p class="pretitle">this world begins in</p>
-      <h1>Polonium</h1>	  <p>A highly radioactive element with no stable isotopes. It was discovered by Pierre and Marie Curie. It was named after Polonia, which at that time was not an indepedent country. It is an alpha emitter with a half-life of 138.4 days. As an alpha emitter, its radiation can be stopped by a thin sheet of paper, but when swallowed will cause extreme tissue damage.<br><br><br></p>
-	  <div class="divider">·</div>
-      <div class="piece">
-        <h2 style="text-align:center;">sense of place, sense of body</h2>
-        <p class="stanza decay">Curie Polonia Marie Prussia USSR Pierre Czechoslovakia Alexander Litvinenko Danzig</p>
-
-      </div>
-	      </div>
-		  
-<script>
-    function mutateOrDelete() {
-        // Get all <p class="stanza"> elements
-        const stanzas = document.querySelectorAll('.decay');
-        let hasText = false; // Track if there's any text left
-
-        stanzas.forEach(stanza => {
-            let text = stanza.textContent;
-
-            if (text.length > 0) {
-                hasText = true; // There's still text to mutate
-                // Choose a random index in the text
-                const index = Math.floor(Math.random() * text.length);
-
-                // Decide whether to delete or mutate
-                if (Math.random() < 0.5) {
-                    // Delete the character
-                    text = text.slice(0, index) + text.slice(index + 1);
-                } else {
-                    // Mutate the character to a random symbol or letter
-                    const randomChar = String.fromCharCode(33 + Math.random() * 94); // Printable ASCII
-                    text = text.slice(0, index) + randomChar + text.slice(index + 1);
-                }
-
-                stanza.textContent = text;
-            }
-        });
-
-        // Repeat only if there is text remaining
-        if (hasText) {
-            setTimeout(mutateOrDelete, 1000); // Faster interval
-        }
+  :root {
+    --bg: #1b1219;
+    --gold: #f2d4a9;
+    --rose: #d4a8a1;
+    --muted: #b9a58c;
+    --line: #5a4148;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Old Standard TT", Georgia, serif;
+    color: var(--gold);
+    /* Pitchblende, the ore polonium was first separated from, under a wash of the page colour. */
+    background:
+      linear-gradient(rgba(27, 18, 25, 0.84), rgba(27, 18, 25, 0.84)),
+      url(polonium/pitchblende-tile.webp) center / 627px repeat,
+      var(--bg);
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 640px;
+    padding: 40px 16px 56px;
+    text-align: center;
+  }
+  .pretitle { margin: 0; font-size: 1.05rem; }
+  h1 {
+    margin: 4px 0 20px;
+    font-size: clamp(3rem, 14vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--gold);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    h1 {
+      background: url(polonium/pitchblende-tile.webp) center / 314px repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--gold);
     }
+  }
+  .about { margin: 0 auto; max-width: 34em; line-height: 1.6; font-size: 1.05rem; }
+  .divider { margin: 36px 0 28px; color: var(--muted); }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 700; color: var(--rose); }
 
-    // Start the mutation
-    mutateOrDelete();
+  .caption {
+    margin: 0 auto 14px;
+    min-height: 3.2em;               /* two lines, so the canvas does not move */
+    max-width: 22em;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    transition: opacity 0.1s linear;
+  }
+  /* Caption, canvas, and controls fit one screen once scrolled to. */
+  .stage { margin: 0 auto; width: min(100%, 540px, calc((100vh - 190px) * 0.837)); min-width: min(100%, 280px); }
+  .stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1290; }
+
+  .controls { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+  button {
+    font: 700 1rem "Old Standard TT", Georgia, serif;
+    color: var(--gold);
+    background: rgba(27, 18, 25, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 16px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  noscript p { line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <p class="pretitle">this world begins in</p>
+  <h1>Polonium</h1>
+  <p class="about">A highly radioactive element with no stable isotopes. It was discovered by Pierre and Marie Curie. It was named after Polonia, which at that time was not an independent country. It is an alpha emitter with a half-life of 138.4 days. As an alpha emitter, its radiation can be stopped by a thin sheet of paper, but when swallowed will cause extreme tissue damage.</p>
+  <div class="divider" aria-hidden="true">·</div>
+
+  <section aria-labelledby="piece-title">
+    <h2 id="piece-title">sense of place, sense of body</h2>
+    <p class="caption" id="caption"></p>
+    <div class="stage">
+      <canvas id="poem" width="1080" height="1290" aria-hidden="true"></canvas>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+    </div>
+
+    <div class="sr-only">
+      <p>The poem runs in three parts and then repeats. Each letter is an atom of polonium. At random, each one decays into lead and fires an alpha particle that bounces through the other letters.</p>
+      <p>Part one, in a chamber walled with paper: Curie, Polonia, Marie, Prussia, USSR, Pierre, Czechoslovakia, Alexander Litvinenko, Danzig. Letters that are hit flip into other languages' names for the word, such as Gdańsk and Гданьск for Danzig.</p>
+      <p>Part two, in a body: Maria, Warszawa, marrow, Sorbonne, anaemia, Sancellemoz, notebook, Sceaux, lead, Panthéon. Letters that are hit are rewritten as random characters.</p>
+      <p>Part three, in a core of beryllium: Rzeczpospolita, Chopin, Galicia, heart, Prussia, Kościuszko, Wawel, Zuchwil, Warszawa. Neutrons split the letters in half until none are whole.</p>
+    </div>
+    <noscript>
+      <p>This poem needs JavaScript to run. Its three lines are: Curie Polonia Marie Prussia USSR Pierre Czechoslovakia Alexander Litvinenko Danzig. Maria Warszawa marrow Sorbonne anaemia Sancellemoz notebook Sceaux lead Panthéon. Rzeczpospolita Chopin Galicia heart Prussia Kościuszko Wawel Zuchwil Warszawa.</p>
+    </noscript>
+  </section>
+</main>
+
+<script type="module">
+import { DURATION, CAPS, build, buildSteps, draw, captionAt } from './polonium/poem.js';
+import { SR, renderSound } from './polonium/sound.js';
+
+const canvas = document.getElementById('poem');
+const ctx = canvas.getContext('2d');
+const capEl = document.getElementById('caption');
+const pauseBtn = document.getElementById('pause');
+const soundBtn = document.getElementById('sound');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+await Promise.all([
+  document.fonts.load('700 80px "Old Standard TT"'),
+  document.fonts.load('italic 700 50px "EB Garamond"', 'αβnHe')
+]);
+
+const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] | 0) || 1;
+let S = build(ctx, newSeed());
+let mix = null;                       // this cycle's sound, rendered when sound is first needed
+
+// Reduced motion opens paused on a frame from part one. ?t=30 opens at 30 seconds.
+const startAt = Number(new URLSearchParams(location.search).get('t')) || 0;
+let t = reduced ? 8 : Math.min(startAt, DURATION - 0.1);
+let playing = !reduced;
+let soundOn = false;
+let ac = null, src = null;
+let anchorT = t, anchorClock = performance.now() / 1000;
+
+const clock = () => soundOn && ac ? ac.currentTime : performance.now() / 1000;
+function anchor() { anchorT = t; anchorClock = clock(); }
+
+function stopAudio() { if (src) { src.onended = null; src.stop(); src = null; } }
+function startAudio() {
+  stopAudio();
+  if (!soundOn || !playing) return;
+  mix ??= renderSound(S.sounds, DURATION, S.beats);
+  const buf = ac.createBuffer(1, mix.samples.length, SR);
+  buf.copyToChannel(mix.samples, 0);
+  src = ac.createBufferSource();
+  src.buffer = buf;
+  src.connect(ac.destination);
+  src.start(0, Math.min(t, DURATION - 0.01));
+}
+
+// The next cycle is simulated during the closing hold, one run per task, so the
+// loop does not stall. If it is not ready at the end, the last frame holds.
+const PREPARE_AT = DURATION - 2.5;
+let next = null, preparing = false;
+function prepareNext() {
+  if (preparing || next) return;
+  preparing = true;
+  const steps = buildSteps(ctx, newSeed());
+  const step = () => {
+    const r = steps.next();
+    if (r.done) { next = r.value; preparing = false; }
+    else setTimeout(step, 0);
+  };
+  setTimeout(step, 0);
+}
+
+function newCycle() {
+  if (!next) { t = DURATION; anchor(); return; }
+  S = next;
+  next = null;
+  mix = null;
+  t = 0;
+  anchor();
+  startAudio();
+}
+
+let shownCap = -2;
+function paint() {
+  draw(ctx, S, t);
+  const [i, o] = captionAt(t);
+  if (i !== shownCap) {
+    capEl.textContent = i < 0 ? '' : CAPS[i].replace('|', ' ');
+    shownCap = i;
+  }
+  capEl.style.opacity = o.toFixed(3);
+}
+
+function frame() {
+  if (!playing) return;
+  t = anchorT + (clock() - anchorClock);
+  if (t >= PREPARE_AT) prepareNext();
+  if (t >= DURATION) newCycle();
+  paint();
+  requestAnimationFrame(frame);
+}
+
+pauseBtn.onclick = () => {
+  playing = !playing;
+  pauseBtn.textContent = playing ? 'Pause' : 'Play';
+  if (playing) { anchor(); startAudio(); requestAnimationFrame(frame); }
+  else stopAudio();
+};
+
+soundBtn.onclick = async () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  if (soundOn) {
+    ac ??= new AudioContext({ sampleRate: SR });
+    await ac.resume();
+    anchor();
+    startAudio();
+  } else {
+    stopAudio();
+    anchor();
+  }
+};
+
+document.querySelector('.controls').hidden = false;
+pauseBtn.textContent = playing ? 'Pause' : 'Play';
+paint();
+anchor();                             // start the clock after the build, not before it
+if (playing) requestAnimationFrame(frame);
 </script>
-
-
-  </body>
+</body>
 </html>
