@@ -7,8 +7,39 @@ properties. Each page is self-contained, with its own styles and scripts.
 
 ## Next in development
 
-Publish the rebuilt Polonium page, then hear the sound on a phone and watch a full
-cycle there.
+Publish the rebuilt Polonium and scream pages, inspect both on a real phone, and
+hear Polonium's sound through a full cycle there.
+
+## Scream (`pain/scream.html`)
+
+[pain/scream.html](pain/scream.html), linked from `chew` in
+[arsenic.html](arsenic.html), replaces the earlier `setInterval` IPA placeholder
+with a continuous articulatory and signed-distance-field glyph mutator. It maps
+an 11-place by 8-manner IPA coordinate space including the cells the IPA marks
+as impossible (`pharyngeal plosive`, `pharyngeal nasal`, `glottal nasal`,
+`velar trill`, `glottal trill`, `pharyngeal lateral fricative`,
+`bilabial lateral fricative`, and neighbors) alongside unencoded white-cell
+gaps.
+
+At each coordinate, the nearest IPA characters are converted on an offscreen
+192×192 canvas into exact 2D Euclidean signed distance fields via a
+Felzenszwalb–Huttenlocher transform, sliced along a seeded anatomical seam,
+welded with smooth-minimum fillets, deformed by Gaussian pull and curl fields,
+and joined with spacing phonetic modifiers (`ˤ`, `ʼ`, `˜`, `˞`, `˚`, `ˀ`) and
+subharmonic contour interference under rising vocal strain.
+
+### Files
+
+- `pain/scream.html` — stage, live articulatory coordinate and codepoint
+  readout, 11×8 vocal-tract coordinate map, `Pause`/`Resume`, `Recut seam`,
+  `Strain` slider, screen-reader summary, and `noscript` fallback.
+- `pain/scream.css` — plum and acid-green palette shared with the original
+  stub, laid out side by side above the fold on desktop and stacked on mobile.
+- `pain/scream.js` — IPA table, seeded PRNG, Euclidean SDF builder/cache,
+  cut-and-graft synthesizer, bilinear 560×560 renderer, pointer steering on both
+  canvases, and autonomous waypoint loop. Supports `?x=`, `?y=`, `?strain=`,
+  `?seed=`, and `?t=`, and starts paused inside `pharyngeal plosive` under
+  `prefers-reduced-motion: reduce`.
 
 ## Polonium
 
@@ -49,6 +80,37 @@ clicks in the core, all rendered from the simulation's own events.
   With reduced motion set, the poem opens paused on a frame from the first part.
 
 ## Log
+
+**2026-11-18 — Antigravity —** Rebuilt `pain/scream.html`, `pain/scream.css`,
+and `pain/scream.js` from the 2024 `setInterval` IPA placeholder into a
+continuous articulatory and SDF cut-and-graft glyph mutator.
+
+Checked in headless Google Chrome against the local root server on port 8000:
+
+- Verified `arsenic.html` links `chew` to `pain/scream.html`.
+- Loaded `pain/scream.html` with zero console errors and zero failed assets
+  (ignoring the browser's automatic `favicon.ico` request). `Averia Sans Libre`
+  reported loaded, and all 85 IPA symbols tested in the matrix rendered without
+  missing-glyph `.notdef` boxes.
+- Tested deterministic URL coordinates and measured `window.__screamState`:
+  standard cell `?x=0&y=0&strain=0` rendered pure `U+0070 p` (`inkCoverage`
+  0.07, 1 connected component), while impossible cells (`?x=9&y=0&strain=0.7`
+  pharyngeal plosive, `?x=7&y=2&strain=0.82` velar trill, `?x=10&y=2&strain=0.9`
+  glottal trill, `?x=9&y=4&strain=0.82` pharyngeal lateral fricative,
+  `?x=0&y=4&strain=0.74` bilabial lateral fricative) and interstitial gap
+  `?x=4.5&y=3.5&strain=0.55` produced unified grafted glyphs (`inkCoverage`
+  0.0665–0.1045, 1 connected component each) and updated the codepoint collision
+  readout.
+- Verified interactive controls: `Pause` freezes the canvas (identical data URLs
+  500 ms apart), `Recut seam` alters the contour and `seamAngle` at fixed
+  coordinates, clicking `#chart-canvas` steers the locus, and `#strain-slider`
+  updates `strain`.
+- Checked layout at `1280×800` (desktop `scrollH` 800, `scrollW` 1280) and
+  `390×844` (mobile `scrollW` 390) with zero horizontal overflow, and visually
+  inspected PNG captures of both viewports.
+
+Not checked: touch dragging on a physical phone or tablet, and Xyh has not yet
+reviewed the mutated glyph proportions and strain behavior by eye. Not pushed.
 
 **2026-10-18 — Claude Code —** Rebuilt the Polonium page from a reel made first to
 test the reading. Its engine was forked into `polonium/`, which is now the

@@ -1,17 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>scream</title>
-    <link rel="stylesheet" href="scream.css">
-    <!-- Add Averia Sans Libre font from Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>scream</title>
+  <meta name="description" content="A glyph mutator moving across continuous IPA articulatory space and shaded impossible cells between Unicode codepoints.">
+  <link href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scream.css">
 </head>
 <body>
-    <h1>scream</h1>
-    <div id="center-letter"></div>
+  <main class="shell">
+    <header class="head">
+      <nav class="crumbs" aria-label="Collection navigation">
+        <a href="../arsenic.html">Arsenic</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html">Table of Metalloids</a>
+      </nav>
+      <h1>scream</h1>
+      <p class="subtitle">Continuous articulatory traversal between IPA codepoints and impossible cells.</p>
+    </header>
 
-    <script src="scream.js"></script>
+    <div class="workspace">
+      <section class="stage" aria-label="Mutated glyph stage">
+        <div class="glyph-frame">
+          <canvas id="glyph-canvas" width="560" height="560" aria-label="Synthesized vocal glyph between IPA characters"></canvas>
+        </div>
+        <div id="specimen-readout" class="readout" aria-live="polite">
+          <p id="coord-line" class="coord-line">Initializing field...</p>
+          <p id="status-line" class="status-line"></p>
+        </div>
+      </section>
+
+      <div class="panel-col">
+        <section class="tract-map" aria-label="IPA articulatory coordinate map">
+          <div class="map-head">
+            <span class="map-title">Vocal tract coordinates (place × manner)</span>
+            <span class="map-legend">
+              <span class="swatch swatch-impossible" aria-hidden="true"></span>
+              <span>IPA judged impossible</span>
+            </span>
+          </div>
+          <div class="chart-frame">
+            <canvas id="chart-canvas" width="660" height="288" aria-label="Interactive 11 by 8 IPA place and manner map"></canvas>
+          </div>
+        </section>
+
+        <div class="controls">
+          <button type="button" id="pause-btn">Pause</button>
+          <button type="button" id="recut-btn">Recut seam</button>
+          <label class="strain-control" for="strain-slider">
+            <span>Strain</span>
+            <input type="range" id="strain-slider" min="0" max="100" value="42">
+            <output id="strain-value" for="strain-slider">0.42</output>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sr-only">
+      <p>This piece moves continuously across an 11-place by 8-manner International Phonetic Alphabet matrix, entering the spaces between symbols and the cells marked impossible by the IPA, such as pharyngeal plosive, pharyngeal nasal, glottal nasal, velar trill, and glottal trill.</p>
+      <p>At each point, the nearest IPA characters are transformed into signed distance fields, sliced along a seam, grafted with smooth-minimum fillets, deformed by pull and curl fields, and split by biphonation contour stress at high strain.</p>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">JavaScript is required to synthesize the signed-distance-field glyphs between IPA codepoints: p, b, θ, ð, ʃ, ʒ, ʈ, ɖ, ʕ, ʀ, ʔ, ʘ.</p>
+    </noscript>
+  </main>
+
+  <script src="scream.js"></script>
 </body>
 </html>
