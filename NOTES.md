@@ -139,3 +139,5 @@ Not checked: the sound was not heard through the page (the same synthesis was
 heard in the reel), and nothing was tried on a real phone. Not pushed.
 
 2026-12-11 — Codex — Embedded the YouTube render below “in the outer hallway” on Silicon. Checked the video ID in both links and ran the rendered page detector. It flagged existing prose line lengths. Playback remains unverified.
+
+2026-12-11 — Codex — Matched the Silicon passage to the render captions. Compared the paragraph served on localhost with all 46 SRT cues joined in order.
