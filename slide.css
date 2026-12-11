@@ -1,0 +1,16 @@
+.slide-window {width:100%;height:100%;height:100dvh;overflow:clip}
+.slide-track {display:flex;width:100%;height:100%}
+.slide-track > * {flex:0 0 100%;min-width:0}
+.table-page {display:flex;justify-content:center;align-items:center;overflow-y:auto}
+.slide-reader {background:#211c24}
+.slide-reader iframe {display:block;width:100%;height:100%;border:0}
+.reading .slide-track {transform:translateX(-100%)}
+@media(prefers-reduced-motion:no-preference){.slide-ready .slide-track {transition:transform .55s cubic-bezier(.22,.76,.22,1)}}
+.return-table,.work-dots {position:fixed;z-index:4;color:#b1dfd1;background:#211a23;border:1px solid #766a77;border-radius:1rem}
+.return-table {bottom:1rem;left:.65rem;padding:.35rem .75rem;text-decoration:none}
+.work-dots {right:.3rem;top:50%;transform:translateY(-50%);padding:.15rem}
+.work-dots a {display:grid;width:2rem;height:2rem;place-items:center;position:relative}
+.work-dots a::before {content:"";width:.5rem;height:.5rem;border:1.5px solid #addecf;border-radius:50%}
+.work-dots [aria-current]::before {width:.8rem;height:.8rem;background:#addecf}
+.work-dots span {position:absolute;right:calc(100% + .45rem);width:max-content;padding:.3rem .6rem;background:#251e28;color:#ede1e5;border-radius:.4rem;opacity:0;pointer-events:none}
+.work-dots a:is(:hover,:focus-visible) span {opacity:1}

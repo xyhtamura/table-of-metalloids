@@ -242,10 +242,12 @@ h1 {
 
 
     </style>
+<link rel="stylesheet" href="slide.css">
+    <script defer src="slide.js"></script>
 </head>
 <body>
-<div class="container">
-    <h1><img src="title.gif" style="width:60%;"></h1>  <!-- Title Header -->
+<main class="slide-window"><div class="slide-track"><div class="table-page"><div class="container">
+    <h1><img src="title.gif" alt="Table of Metalloids" style="width:60%;"></h1>  <!-- Title Header -->
     <div class="table">
         <!-- Period 2 -->
         <a style="grid-column: 1 / 1; grid-row: 1 / 1;  text-decoration: none;" class="element" href="boron.html" target="_blank">
@@ -299,11 +301,14 @@ h1 {
         <div class="random-line" id="line1">set aside, shrine between city and wilds</div>
         <div class="random-line" id="line2">necessity breeds mutation</div>
         <div class="random-line" id="line3">toxic zone, become animal, mineral, deity, vegetable</div>
-        <button class="randomize-button" onclick="randomizeLines()">⚗</button>
+        <button class="randomize-button" aria-label="Roll new lines" onclick="randomizeLines()">⚗</button>
     </div>
 </div>
+</div><section class="slide-reader" aria-label="Element reader" inert></section></div></main>
+<nav class="work-dots" aria-label="Works in this element" hidden></nav>
+<a class="return-table" href="#table" hidden>← Table</a>
 <div class="audio-player" id="audio-player">
-    <button id="playPauseButton">▶</button>
+    <button id="playPauseButton" aria-label="Play music">▶</button>
     <audio id="backgroundAudio" loop>
         <source src="telesterion.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
@@ -417,10 +422,12 @@ const lines = [
     playPauseButton.addEventListener('click', () => {
         if (audio.paused) {
             audio.play();
-            playPauseButton.textContent = '⏸'; // Change to pause icon
+            playPauseButton.textContent = '⏸';
+            playPauseButton.setAttribute('aria-label', 'Pause music'); // Change to pause icon
         } else {
             audio.pause();
-            playPauseButton.textContent = '▶'; // Change to play icon
+            playPauseButton.textContent = '▶';
+            playPauseButton.setAttribute('aria-label', 'Play music'); // Change to play icon
         }
     });
     </script>
